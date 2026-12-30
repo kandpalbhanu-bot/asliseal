@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AsliSeal — Asli hai kya?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  button, input { min-height: 2.25rem; font: inherit; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#e8f1ff; --bg2:#d7e7ff; --surface:#ffffff; --ink:#0b1f3a; --muted:#4c6076;
+    --green:#00a651; --green-dark:#007a3d; --green-soft:#dcf7e7;
+    --amber:#ffb703; --amber-soft:#fff3d6; --red:#e63946; --red-soft:#ffe3e6;
+    --navy:#0b1f3a; --phone-screen:#f4f9ff; --line:#c9d9ee;
+    --shadow:0 24px 60px rgba(11,31,58,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#061527; --bg2:#0a2140; --surface:#0e2747; --ink:#f2f7ff; --muted:#a9bed6;
+      --green-soft:#0d3d28; --amber-soft:#453310; --red-soft:#4a1620;
+      --phone-screen:#f4f9ff; --line:#24466e; --shadow:0 24px 60px rgba(0,0,0,.5);
+    }
+  }
+  html{ scroll-behavior:smooth; overflow-x:hidden; }
+  body{
+    margin:0; color:var(--ink); font-family:"Mukta",system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, var(--bg2) 0 130px, transparent 131px),
+      radial-gradient(circle at 92% 30%, var(--bg2) 0 170px, transparent 171px),
+      var(--bg);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.baloo{ font-family:"Baloo 2","Mukta",sans-serif; line-height:1.05; margin:0; }
+  button{ cursor:pointer; border:0; }
+  button:focus-visible, input:focus-visible{ outline:4px solid var(--amber); outline-offset:2px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:18px 18px 56px; }
+
+  /* ---------- top bar ---------- */
+  .topbar{ display:flex; align-items:center; gap:12px; padding:6px 2px 4px; }
+  .logo-seal{
+    width:52px;height:52px;flex:0 0 auto;border-radius:50%;
+    background:var(--green); color:#fff; display:grid; place-items:center;
+    font-size:26px; font-weight:800; border:4px dashed rgba(255,255,255,.85);
+    box-shadow:0 8px 20px rgba(0,166,81,.4); transform:rotate(-8deg);
+  }
+  .brand{ font-family:"Baloo 2",sans-serif; font-size:30px; font-weight:800; letter-spacing:.2px; }
+  .brand span{ color:var(--green); }
+  .demo-badge{
+    margin-left:auto; background:var(--amber); color:#3a2700; font-weight:800;
+    padding:7px 14px; border-radius:999px; font-size:14px; letter-spacing:2px;
+    transform:rotate(2deg); box-shadow:0 6px 16px rgba(255,183,3,.45);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:36px; align-items:center; padding-top:26px; }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px; background:var(--surface);
+    border:2px solid var(--line); border-radius:999px; padding:7px 14px;
+    font-weight:700; font-size:15px; color:var(--muted);
+  }
+  .kicker .dot{ width:10px;height:10px;border-radius:50%;background:var(--red); animation:blink 1s infinite alternate; }
+  @keyframes blink{ from{opacity:.25} to{opacity:1} }
+  h1{ font-size:clamp(42px,6.2vw,72px); font-weight:800; margin:16px 0 12px; }
+  h1 .strike{ color:var(--red); text-decoration:line-through; text-decoration-thickness:6px; }
+  h1 .mohar{ color:var(--green); }
+  .sub{ font-size:clamp(18px,2.2vw,22px); color:var(--muted); font-weight:600; margin:0 0 24px; max-width:34ch; }
+  .cta-row{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .btn-big{
+    background:var(--green); color:#fff; font-family:"Baloo 2",sans-serif; font-weight:800;
+    font-size:22px; padding:16px 28px; border-radius:20px; min-height:64px;
+    box-shadow:0 10px 0 var(--green-dark), 0 22px 34px rgba(0,166,81,.35);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn-big:active{ transform:translateY(7px); box-shadow:0 3px 0 var(--green-dark); }
+  .btn-ghost{
+    background:var(--surface); color:var(--ink); border:3px solid var(--line);
+    font-weight:800; font-size:18px; padding:14px 22px; border-radius:20px; min-height:64px;
+  }
+  .mini-feats{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .mini-feats div{
+    background:var(--surface); border:2px solid var(--line); border-radius:16px;
+    padding:10px 14px; font-weight:700; font-size:16px; display:flex; gap:8px; align-items:center;
+  }
+
+  /* ---------- phone ---------- */
+  .phone-col{ min-width:0; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .phone{
+    width:min(392px,100%); background:var(--navy); border-radius:46px; padding:14px;
+    box-shadow:var(--shadow); position:relative;
+  }
+  .phone.shake{ animation:shake .45s; }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+  .notch{ width:120px;height:24px;background:var(--navy);border-radius:0 0 16px 16px;margin:0 auto;position:relative;z-index:3; }
+  .screen-wrap{
+    background:var(--phone-screen); color:#0b1f3a; border-radius:34px; overflow:hidden;
+    margin-top:-24px; min-height:628px; display:flex; flex-direction:column; position:relative;
+  }
+  .statusbar{
+    display:flex; justify-content:space-between; align-items:center; padding:30px 20px 4px;
+    font-weight:800; font-size:14px; color:#4c6076;
+  }
+  .screen{ display:none; flex:1; flex-direction:column; padding:10px 20px 22px; }
+  .screen.active{ display:flex; animation:pop .35s ease; }
+  @keyframes pop{ from{opacity:0; transform:translateY(14px) scale(.985)} to{opacity:1; transform:none} }
+  .progress{ display:flex; gap:7px; justify-content:center; padding:2px 0 12px; }
+  .progress i{ width:26px;height:7px;border-radius:99px;background:#c9d9ee; transition:background .3s; }
+  .progress i.on{ background:var(--green); }
+  .screen h2{ font-size:30px; font-weight:800; }
+  .screen .hint{ color:#4c6076; font-weight:600; font-size:17px; margin:6px 0 0; }
+  .spacer{ flex:1; }
+
+  /* family circle */
+  .circle{ position:relative; width:252px; height:252px; margin:14px auto 4px; }
+  .circle .ring{
+    position:absolute; inset:26px; border:4px dashed #9fc3ee; border-radius:50%;
+    animation:spin 26s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .circle .center-seal{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-8deg);
+    width:96px;height:96px;border-radius:50%; background:var(--green); color:#fff;
+    display:grid; place-items:center; text-align:center; font-family:"Baloo 2",sans-serif;
+    font-weight:800; font-size:16px; line-height:1.05; border:5px dashed rgba(255,255,255,.9);
+    box-shadow:0 14px 28px rgba(0,166,81,.45); z-index:2; padding:8px;
+  }
+  .member{
+    position:absolute; width:84px; text-align:center; z-index:2;
+  }
+  .member .face{
+    width:62px;height:62px;margin:0 auto;border-radius:50%; display:grid; place-items:center;
+    font-size:33px; border:4px solid #fff; box-shadow:0 8px 18px rgba(11,31,58,.25); position:relative;
+    transition:transform .3s;
+  }
+  .member .name{ font-weight:800; font-size:15px; margin-top:2px; }
+  .member .tick{
+    position:absolute; right:-4px; bottom:-4px; width:26px;height:26px;border-radius:50%;
+    background:var(--green); color:#fff; font-size:15px; font-weight:800; display:none;
+    place-items:center; border:3px solid #fff;
+  }
+  .member.ok .tick{ display:grid; }
+  .member.ok .face{ transform:scale(1.08); }
+  .member.pinging .face{ animation:ping .7s ease infinite alternate; }
+  @keyframes ping{ from{ box-shadow:0 0 0 0 rgba(255,183,3,.75);} to{ box-shadow:0 0 0 16px rgba(255,183,3,0);} }
+  .m-maa{ left:50%; top:-6px; transform:translateX(-50%); }
+  .m-beta{ right:-8px; top:50%; transform:translateY(-50%); }
+  .m-priya{ left:50%; bottom:-14px; transform:translateX(-50%); }
+  .m-papa{ left:-8px; top:50%; transform:translateY(-50%); }
+  .face-maa{ background:#ffd6e0; } .face-beta{ background:#cdeffd; }
+  .face-priya{ background:#ffe9b8; } .face-papa{ background:#d9f2d0; }
+
+  .scenario-row{ display:flex; gap:8px; margin:16px 0 4px; }
+  .scenario-row button{
+    flex:1; background:#fff; border:3px solid var(--line); border-radius:16px;
+    font-weight:800; font-size:15px; padding:10px 4px; min-height:52px; color:#0b1f3a;
+  }
+  .scenario-row button.sel{ border-color:var(--red); background:var(--red-soft); }
+  .btn-call{
+    width:100%; background:var(--red); color:#fff; font-family:"Baloo 2",sans-serif; font-weight:800;
+    font-size:23px; padding:17px; border-radius:20px; min-height:68px; margin-top:14px;
+    box-shadow:0 9px 0 #a51f2d, 0 20px 30px rgba(230,57,70,.35); transition:transform .12s, box-shadow .12s;
+  }
+  .btn-call:active{ transform:translateY(6px); box-shadow:0 3px 0 #a51f2d; }
+  .btn-green{
+    width:100%; background:var(--green); color:#fff; font-family:"Baloo 2",sans-serif; font-weight:800;
+    font-size:24px; padding:17px; border-radius:20px; min-height:70px; margin-top:14px;
+    box-shadow:0 9px 0 var(--green-dark), 0 20px 30px rgba(0,166,81,.35); transition:transform .12s, box-shadow .12s;
+  }
+  .btn-green:active{ transform:translateY(6px); box-shadow:0 3px 0 var(--green-dark); }
+  .btn-soft{
+    width:100%; background:#fff; color:#0b1f3a; border:3px solid var(--line); font-weight:800;
+    font-size:18px; padding:14px; border-radius:18px; min-height:58px; margin-top:12px;
+  }
+  .code-chip{
+    align-self:center; background:var(--amber-soft); border:3px dashed var(--amber); color:#6b4a00;
+    font-weight:800; border-radius:999px; padding:8px 16px; font-size:15px; margin-top:14px; text-align:center;
+  }
+
+  /* incoming call */
+  .call-screen{ background:linear-gradient(180deg,#132c52,#0b1f3a); color:#fff; margin:0 -20px -22px; padding:10px 20px 26px; flex:1; display:flex; flex-direction:column; }
+  .caller-face{
+    width:128px;height:128px;border-radius:50%;margin:16px auto 8px;display:grid;place-items:center;
+    font-size:66px;background:#223f68;border:5px solid rgba(255,255,255,.25); position:relative;
+    animation:ring-shake .5s ease infinite;
+  }
+  @keyframes ring-shake{ 0%,100%{transform:rotate(0)} 25%{transform:rotate(-4deg)} 75%{transform:rotate(4deg)} }
+  .caller-face::before,.caller-face::after{
+    content:""; position:absolute; inset:-18px; border-radius:50%; border:4px solid rgba(255,183,3,.55);
+    animation:ripple 1.4s ease-out infinite;
+  }
+  .caller-face::after{ animation-delay:.7s; }
+  @keyframes ripple{ from{transform:scale(.82);opacity:1} to{transform:scale(1.28);opacity:0} }
+  .caller-name{ text-align:center; font-family:"Baloo 2",sans-serif; font-size:31px; font-weight:800; }
+  .caller-sub{ text-align:center; color:#ffb3ba; font-weight:800; font-size:17px; }
+  .call-timer{ text-align:center; color:#a9bed6; font-weight:700; font-variant-numeric:tabular-nums; }
+  .speech{
+    background:#fff; color:#0b1f3a; border-radius:22px; padding:16px 18px; margin:18px 0 4px;
+    font-size:21px; font-weight:800; line-height:1.3; position:relative;
+  }
+  .speech::before{
+    content:""; position:absolute; top:-11px; left:50%; transform:translateX(-50%) rotate(45deg);
+    width:22px;height:22px;background:#fff;border-radius:4px;
+  }
+  .speech .amt{ color:var(--red); }
+  .btn-danger-soft{
+    width:100%; background:transparent; color:#ffb3ba; border:3px solid rgba(255,179,186,.5);
+    font-weight:800; font-size:18px; padding:13px; border-radius:18px; min-height:56px; margin-top:12px;
+  }
+  .warn-toast{
+    display:none; background:var(--amber); color:#3a2700; font-weight:800; text-align:center;
+    border-radius:16px; padding:12px; margin-top:14px; font-size:18px;
+  }
+  .warn-toast.show{ display:block; animation:pop .3s ease; }
+
+  /* checking */
+  .alert-list{ display:flex; flex-direction:column; gap:11px; margin-top:18px; }
+  .alert-item{
+    display:flex; align-items:center; gap:13px; background:#fff; border:3px solid var(--line);
+    border-radius:18px; padding:12px 15px; font-weight:700; font-size:17px; opacity:.45;
+    transition:opacity .35s, border-color .35s, transform .35s;
+  }
+  .alert-item .face{ width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:25px;flex:0 0 auto; }
+  .alert-item .st{ margin-left:auto; font-weight:800; font-size:15px; color:#4c6076; text-align:right; }
+  .alert-item.live{ opacity:1; border-color:var(--amber); transform:scale(1.02); }
+  .alert-item.done{ opacity:1; border-color:var(--green); }
+  .alert-item.done .st{ color:var(--green-dark); }
+  .radar{
+    width:104px;height:104px;margin:8px auto 2px;border-radius:50%;display:grid;place-items:center;
+    font-size:50px;background:var(--amber-soft);border:4px dashed var(--amber);position:relative;
+  }
+  .radar::after{ content:"";position:absolute;inset:-14px;border-radius:50%;border:4px solid rgba(255,183,3,.5);animation:ripple 1.3s ease-out infinite; }
+
+  /* beta phone */
+  .beta-alert{
+    background:var(--red-soft); border:3px solid var(--red); border-radius:22px;
+    padding:18px; text-align:center; margin-top:16px;
+  }
+  .beta-alert .big{ font-family:"Baloo 2",sans-serif; font-size:25px; font-weight:800; line-height:1.2; }
+  .beta-alert p{ margin:6px 0 0; font-weight:700; color:#7a2430; font-size:17px; }
+
+  /* result stamp */
+  .result-wrap{ text-align:center; position:relative; }
+  .stamp{
+    display:inline-block; margin:26px auto 6px; padding:16px 26px; border:7px solid var(--red);
+    color:var(--red); border-radius:18px; font-family:"Baloo 2",sans-serif; font-weight:800;
+    font-size:clamp(34px,9vw,44px); line-height:1.05; transform:rotate(-7deg);
+    background:rgba(255,255,255,.75); animation:stamp-in .45s cubic-bezier(.2,2.2,.4,1) both .15s;
+  }
+  @keyframes stamp-in{ from{ transform:rotate(-7deg) scale(2.6); opacity:0;} to{ transform:rotate(-7deg) scale(1); opacity:1;} }
+  .stamp small{ display:block; font-size:21px; letter-spacing:1px; }
+  .seal-big{
+    width:118px;height:118px;margin:20px auto 4px;border-radius:50%;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-size:56px;border:6px dashed rgba(255,255,255,.9);
+    box-shadow:0 16px 34px rgba(0,166,81,.5); transform:rotate(-8deg);
+    animation:stamp-in .5s cubic-bezier(.2,2.2,.4,1) both .45s;
+  }
+  .saved{
+    background:var(--green-soft); border:3px solid var(--green); border-radius:20px;
+    padding:14px; font-weight:800; font-size:20px; margin-top:18px; color:#0b3d22;
+  }
+  .saved b{ font-size:28px; color:var(--green-dark); font-family:"Baloo 2",sans-serif; }
+  .confetti{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .confetti i{ position:absolute; top:-16px; width:11px; height:16px; border-radius:3px; animation:fall 2.4s ease-in forwards; }
+  @keyframes fall{ to{ transform:translateY(560px) rotate(680deg); opacity:0; } }
+
+  .step-label{ text-align:center; font-weight:800; color:var(--muted); font-size:15px; letter-spacing:.4px; }
+
+  /* ---------- below cards ---------- */
+  .cards{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; margin-top:52px; }
+  .card{ min-width:0; overflow-wrap:break-word;
+    background:var(--surface); border:3px solid var(--line); border-radius:28px; padding:26px;
+    box-shadow:0 16px 40px rgba(11,31,58,.10);
+  }
+  .card h2{ font-size:30px; font-weight:800; }
+  .card .hint{ color:var(--muted); font-weight:600; font-size:17px; margin:6px 0 18px; }
+  .daily-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+  .daily-item{
+    display:flex; align-items:center; gap:13px; border:3px solid var(--line); border-radius:18px;
+    padding:11px 15px; font-weight:800; font-size:18px; transition:border-color .3s, background .3s;
+  }
+  .daily-item .face{ width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px; }
+  .daily-item .st{ margin-left:auto; color:var(--muted); font-size:15px; }
+  .daily-item.ok{ border-color:var(--green); background:var(--green-soft); }
+  .daily-item.ok .st{ color:var(--green-dark); }
+  .streak{ font-weight:800; font-size:18px; margin-top:14px; text-align:center; }
+  .word-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .word-row button{
+    background:var(--bg); color:var(--ink); border:3px solid var(--line); border-radius:999px;
+    font-weight:800; font-size:18px; padding:11px 20px; min-height:52px;
+  }
+  .word-row button.sel{ background:var(--amber); border-color:var(--amber); color:#3a2700; transform:rotate(-2deg) scale(1.05); }
+  .custom-row{ display:flex; gap:10px; }
+  .custom-row input{
+    flex:1; min-width:0; border:3px solid var(--line); border-radius:16px; padding:13px 16px;
+    font-size:18px; font-weight:700; background:var(--bg); color:var(--ink); min-height:56px;
+  }
+  .custom-row button{
+    background:var(--navy); color:#fff; font-weight:800; border-radius:16px; padding:0 22px; font-size:17px; min-height:56px;
+  }
+  @media (prefers-color-scheme: dark){ .custom-row button{ background:var(--amber); color:#3a2700; } }
+  .sealed-word{
+    margin-top:18px; text-align:center; background:var(--amber-soft); border:3px dashed var(--amber);
+    border-radius:20px; padding:16px; font-weight:800; font-size:19px; color:var(--ink);
+  }
+  .sealed-word b{ font-family:"Baloo 2",sans-serif; font-size:30px; display:block; }
+
+  /* ---------- share card ---------- */
+  .share-sec{ margin-top:52px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:30px; align-items:center; }
+  .share-card{
+    background:linear-gradient(150deg,#0b1f3a 0%,#123a6e 60%,#007a3d 135%); color:#fff;
+    border-radius:32px; padding:34px 30px; text-align:center; box-shadow:var(--shadow);
+    transform:rotate(-1.6deg); position:relative; overflow:hidden;
+  }
+  .share-card::before{
+    content:""; position:absolute; inset:12px; border:3px dashed rgba(255,255,255,.45); border-radius:24px; pointer-events:none;
+  }
+  .share-card .seal{
+    width:104px;height:104px;margin:4px auto 14px;border-radius:50%;background:var(--green);
+    display:grid;place-items:center;font-size:50px;border:6px dashed rgba(255,255,255,.9); transform:rotate(-8deg);
+  }
+  .share-card h2{ font-size:clamp(30px,4.4vw,40px); font-weight:800; }
+  .share-card p{ font-weight:700; color:#cfe4ff; font-size:18px; margin:10px 0 0; }
+  .share-card .fam{ font-size:38px; letter-spacing:6px; margin-top:16px; }
+  .share-actions{ display:flex; flex-direction:column; gap:14px; }
+  .share-actions .btn-big, .share-actions .btn-ghost{ width:100%; text-align:center; }
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,90px); background:var(--navy); color:#fff; font-weight:800; font-size:17px;
+    padding:15px 24px; border-radius:999px; box-shadow:var(--shadow); z-index:50; transition:transform .35s;
+    max-width:92vw; text-align:center; opacity:0; visibility:hidden;
+  }
+  .toast.show{ transform:translate(-50%,0); opacity:1; visibility:visible; }
+  footer{ text-align:center; color:var(--muted); font-weight:700; margin-top:56px; font-size:16px; }
+
+  @media (max-width:900px){
+    .hero{ grid-template-columns:minmax(0,1fr); gap:30px; padding-top:16px; }
+    .cards, .share-sec{ grid-template-columns:minmax(0,1fr); }
+    .sub{ max-width:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="logo-seal" aria-hidden="true">✓</div>
+    <div class="brand">Asli<span>Seal</span></div>
+    <div class="demo-badge">DEMO</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="kicker"><span class="dot"></span> AI awaaz copy kar raha hai…</span>
+      <h1>Awaaz <span class="strike">nakli</span> ho sakti hai.<br><span class="mohar">Mohar</span> nahi.</h1>
+      <p class="sub">Fake call aaye toh ghabrao mat. Ek bada button dabao — family khud bata degi, asli hai ya nakli.</p>
+      <div class="cta-row">
+        <button class="btn-big" id="ctaStart" type="button">📞 Scam call try karo</button>
+        <button class="btn-ghost" id="ctaCode" type="button">🔑 Code word banao</button>
+      </div>
+      <div class="mini-feats">
+        <div>🛡️ 1 tap check</div>
+        <div>👨‍👩‍👧‍👦 Family circle</div>
+        <div>👵 Bade button, kam text</div>
+      </div>
+    </div>
+
+    <div class="phone-col" id="phoneCol">
+      <div class="phone" id="phone">
+        <div class="screen-wrap">
+          <div class="notch" aria-hidden="true"></div>
+          <div class="statusbar"><span id="clock">9:41</span><span>AsliSeal 🛡️</span><span>📶 🔋</span></div>
+          <div class="progress" id="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+          <!-- SCREEN 0 : HOME -->
+          <section class="screen active" data-screen="0" aria-label="Family circle">
+            <h2>Meri Family ❤️</h2>
+            <p class="hint">Sab ek circle me. Koi fake call kare, sabko khabar.</p>
+            <div class="circle" aria-hidden="true">
+              <div class="ring"></div>
+              <div class="center-seal">ASLI<br>SEAL ✓</div>
+              <div class="member m-maa" data-member="maa"><div class="face face-maa">👵<span class="tick">✓</span></div><div class="name">Maa</div></div>
+              <div class="member m-beta" data-member="beta"><div class="face face-beta">👨<span class="tick">✓</span></div><div class="name">Rohan</div></div>
+              <div class="member m-priya" data-member="priya"><div class="face face-priya">👧<span class="tick">✓</span></div><div class="name">Priya</div></div>
+              <div class="member m-papa" data-member="papa"><div class="face face-papa">👴<span class="tick">✓</span></div><div class="name">Papa</div></div>
+            </div>
+            <div class="scenario-row" role="group" aria-label="Kaun sa scam try karna hai">
+              <button type="button" class="sel" data-scenario="beta">👨 Beta</button>
+              <button type="button" data-scenario="bank">🏦 Bank</button>
+              <button type="button" data-scenario="police">👮 Police</button>
+            </div>
+            <button class="btn-call" id="btnFakeCall" type="button">📞 Fake call aane do!</button>
+            <div class="code-chip">🔑 Hamara code word: <span class="code-word">Aam 🥭</span></div>
+          </section>
+
+          <!-- SCREEN 1 : INCOMING CALL -->
+          <section class="screen" data-screen="1" aria-label="Aane wala call">
+            <div class="call-screen">
+              <div class="caller-face" id="callerFace">👨</div>
+              <div class="caller-name" id="callerName">Beta ❤️</div>
+              <div class="caller-sub" id="callerSub">⚠️ Naya number • awaaz copy ho sakti hai</div>
+              <div class="call-timer" id="callTimer">00:00</div>
+              <div class="speech" id="speechText">“Maa, accident ho gaya! <span class="amt">₹50,000</span> abhi bhejo… kisi ko mat batao!”</div>
+              <div class="warn-toast" id="warnToast">✋ Ruko! Pehle check karo — paisa baad me!</div>
+              <div class="spacer"></div>
+              <button class="btn-green" id="btnCheck" type="button">🛡️ Asli hai kya?</button>
+              <button class="btn-danger-soft" id="btnPay" type="button">💸 Paisa bhej do</button>
+            </div>
+          </section>
+
+          <!-- SCREEN 2 : FAMILY ALERT -->
+          <section class="screen" data-screen="2" aria-label="Family ko alert">
+            <div class="radar" aria-hidden="true">📡</div>
+            <h2 style="text-align:center">Family ko alert gaya!</h2>
+            <p class="hint" style="text-align:center">Sabse pooch rahe hai — “kya ye sach me tum ho?”</p>
+            <div class="alert-list" id="alertList">
+              <div class="alert-item" data-alert="priya"><div class="face face-priya">👧</div>Priya<span class="st">alert gaya…</span></div>
+              <div class="alert-item" data-alert="papa"><div class="face face-papa">👴</div>Papa<span class="st">alert gaya…</span></div>
+              <div class="alert-item" data-alert="beta"><div class="face face-beta">👨</div>Rohan (asli beta)<span class="st">alert gaya…</span></div>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn-green" id="btnBetaPhone" type="button" disabled style="opacity:.45">👨 Beta ka phone dekho →</button>
+          </section>
+
+          <!-- SCREEN 3 : BETA PHONE -->
+          <section class="screen" data-screen="3" aria-label="Asli beta ka phone">
+            <h2>Rohan ka phone 📱</h2>
+            <p class="hint">Asli beta ko turant khabar mili.</p>
+            <div class="beta-alert">
+              <div style="font-size:52px" aria-hidden="true">🚨</div>
+              <div class="big">Maa ko tumhare naam se fake call aaya hai!</div>
+              <p id="betaAlertText">Woh paisa bhejne wali hai. Jaldi batao tum theek ho.</p>
+            </div>
+            <div class="code-chip">🔑 Code word yaad hai? <span class="code-word">Aam 🥭</span></div>
+            <div class="spacer"></div>
+            <button class="btn-green" id="btnImOk" type="button" style="font-size:28px;min-height:82px">✅ Main theek hu!</button>
+            <p class="hint" style="text-align:center;margin-top:10px">Ek tap — Maa ko turant green seal milega.</p>
+          </section>
+
+          <!-- SCREEN 4 : RESULT -->
+          <section class="screen" data-screen="4" aria-label="Result">
+            <div class="result-wrap">
+              <div class="confetti" id="confetti" aria-hidden="true"></div>
+              <div class="stamp">NAKLI CALL<small>PAISA MAT BHEJO ✋</small></div>
+              <div class="seal-big" aria-hidden="true">✓</div>
+              <h2 style="font-size:27px">Rohan bilkul theek hai 😌</h2>
+              <p class="hint" id="resultHint">Awaaz copy thi. Mohar nahi thi. Isliye pakda gaya.</p>
+              <div class="saved">💰 Paisa bacha<br><b id="savedAmt">₹50,000</b></div>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn-green" id="btnShareCard" type="button">🎉 Family card banao</button>
+            <button class="btn-soft" id="btnAgain" type="button">🔁 Phir se try karo</button>
+          </section>
+
+        </div>
+      </div>
+      <div class="step-label" id="stepLabel" aria-live="polite">Step 1/5 • Family circle taiyaar hai</div>
+    </div>
+  </section>
+
+  <!-- ---------- daily + code word ---------- -->
+  <section class="cards">
+    <div class="card" id="dailyCard">
+      <h2>☀️ Roz ka check</h2>
+      <p class="hint">Roz ek tap. Maa ko pata — sab theek hai. Akelapan bhi kam, tension bhi kam.</p>
+      <div class="daily-list" id="dailyList">
+        <div class="daily-item" data-daily="maa"><div class="face face-maa">👵</div>Maa<span class="st">baaki hai…</span></div>
+        <div class="daily-item" data-daily="beta"><div class="face face-beta">👨</div>Rohan<span class="st">baaki hai…</span></div>
+        <div class="daily-item" data-daily="priya"><div class="face face-priya">👧</div>Priya<span class="st">baaki hai…</span></div>
+        <div class="daily-item" data-daily="papa"><div class="face face-papa">👴</div>Papa<span class="st">baaki hai…</span></div>
+      </div>
+      <button class="btn-green" id="btnDaily" type="button" style="margin-top:0">✅ Main theek hu</button>
+      <div class="streak" id="streak">🔥 Family streak: <span id="streakNum">6</span> din</div>
+    </div>
+
+    <div class="card" id="codeCard">
+      <h2>🔑 Family code word</h2>
+      <p class="hint">Ek shabd jo sirf family ko pata ho. Call pe code word nahi bola? Matlab nakli!</p>
+      <div class="word-row" id="wordRow">
+        <button type="button" class="sel" data-word="Aam 🥭">Aam 🥭</button>
+        <button type="button" data-word="Chai ☕">Chai ☕</button>
+        <button type="button" data-word="Sher 🦁">Sher 🦁</button>
+        <button type="button" data-word="Baarish 🌧️">Baarish 🌧️</button>
+        <button type="button" data-word="Mithaas 🍬">Mithaas 🍬</button>
+      </div>
+      <div class="custom-row">
+        <input id="customWord" type="text" maxlength="18" placeholder="Apna word likho…" aria-label="Apna code word likho">
+        <button type="button" id="btnCustomWord">Seal karo ✓</button>
+      </div>
+      <div class="sealed-word">Hamara code word<b id="sealedWord">Aam 🥭</b>kisi bahar wale ko mat batao 🤫</div>
+    </div>
+  </section>
+
+  <!-- ---------- share ---------- -->
+  <section class="share-sec" id="shareSec">
+    <div class="share-card" id="shareCardEl">
+      <div class="seal" aria-hidden="true">✓</div>
+      <h2>Meri family AsliSeal se surakshit hai</h2>
+      <p>Fake call aaye toh pehle — “Asli hai kya?” 🛡️</p>
+      <div class="fam" aria-hidden="true">👵 👨 👧 👴</div>
+      <p style="margin-top:14px;font-size:15px;letter-spacing:2px">ASLISEAL • DEMO</p>
+    </div>
+    <div>
+      <h2 class="baloo" style="font-size:clamp(30px,4.4vw,42px);font-weight:800">Ye card family group me bhejo 📲</h2>
+      <p class="sub" style="margin:12px 0 22px">Ek card, pura parivar alert. Maa-papa ko bhi samajh aayega — bade akshar, saaf baat.</p>
+      <div class="share-actions">
+        <button class="btn-big" id="btnDownload" type="button">⬇️ Card download karo</button>
+        <button class="btn-ghost" id="btnCopy" type="button">📋 Message copy karo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>AsliSeal prototype • Fictional demo family • Asli paisa, asli call — kuch nahi, sirf maja 😄</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* clock */
+  function tickClock(){
+    var d = new Date(), h = d.getHours() % 12 || 12, m = ("0"+d.getMinutes()).slice(-2);
+    $("#clock").textContent = h + ":" + m;
+  }
+  tickClock(); setInterval(tickClock, 30000);
+
+  /* sound (tiny beeps, starts on first tap) */
+  var audioCtx = null;
+  function beep(freq, dur, delay, type){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay||0);
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur);
+    }catch(e){}
+  }
+  function ringSound(){ beep(880,.16,0,"triangle"); beep(880,.16,.22,"triangle"); beep(1174,.22,.44,"triangle"); }
+  function tapSound(){ beep(620,.09,0,"sine"); }
+  function successSound(){ [523,659,784,1046].forEach(function(f,i){ beep(f,.22,i*.11,"triangle"); }); }
+  function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+
+  /* toast */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+
+  /* scenarios */
+  var scenarios = {
+    beta:   { face:"👨", name:"Beta ❤️", sub:"⚠️ Naya number • awaaz copy ho sakti hai",
+              speech:"“Maa, accident ho gaya! <span class='amt'>₹50,000</span> abhi bhejo… kisi ko mat batao!”",
+              saved:"₹50,000", betaText:"Woh paisa bhejne wali hai. Jaldi batao tum theek ho.",
+              result:"Awaaz copy thi. Mohar nahi thi. Isliye pakda gaya." },
+    bank:   { face:"🏦", name:"Bank Officer", sub:"⚠️ OTP mangne wala = hamesha nakli",
+              speech:"“Madam, account band ho jayega! <span class='amt'>OTP</span> abhi batao, jaldi!”",
+              saved:"Poora account 🏦", betaText:"Maa se koi OTP mang raha hai. Jaldi roko!",
+              result:"Bank kabhi OTP nahi mangta. Family ne turant rok diya." },
+    police: { face:"👮", name:"Police (Video Call)", sub:"⚠️ Digital arrest = 100% scam",
+              speech:"“Aap digital arrest me hai! <span class='amt'>₹2,00,000</span> transfer karo, warna jail!”",
+              saved:"₹2,00,000", betaText:"Maa ko fake police dara raha hai. Jaldi batao sab theek hai.",
+              result:"Asli police video call pe paisa nahi mangti. Pakda gaya!" }
+  };
+  var current = "beta";
+
+  $$("#phone .scenario-row button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $$("#phone .scenario-row button").forEach(function(b){ b.classList.remove("sel"); });
+      btn.classList.add("sel");
+      current = btn.getAttribute("data-scenario");
+      tapSound();
+      toast(btn.textContent.trim() + " wala scam chuna gaya 😈");
+    });
+  });
+
+  /* screen navigation */
+  var stepLabels = [
+    "Step 1/5 • Family circle taiyaar hai",
+    "Step 2/5 • Fake call aa gaya! Ghabrao mat 😱",
+    "Step 3/5 • Family ko alert ja raha hai 📡",
+    "Step 4/5 • Asli beta ka phone 👨",
+    "Step 5/5 • Nakli pakda gaya! 🎉"
+  ];
+  var callInterval = null, callSeconds = 0;
+
+  function showScreen(n){
+    $$(".screen").forEach(function(s){
+      s.classList.toggle("active", s.getAttribute("data-screen") === String(n));
+    });
+    $$("#progress i").forEach(function(bar, i){ bar.classList.toggle("on", i <= n); });
+    $("#stepLabel").textContent = stepLabels[n];
+    if(n !== 1 && callInterval){ clearInterval(callInterval); callInterval = null; }
+  }
+
+  function startCall(){
+    var sc = scenarios[current];
+    $("#callerFace").textContent = sc.face;
+    $("#callerName").textContent = sc.name;
+    $("#callerSub").textContent = sc.sub;
+    $("#speechText").innerHTML = sc.speech;
+    $("#warnToast").classList.remove("show");
+    callSeconds = 0;
+    $("#callTimer").textContent = "00:00";
+    showScreen(1);
+    ringSound(); buzz([120,60,120]);
+    callInterval = setInterval(function(){
+      callSeconds++;
+      var m = ("0" + Math.floor(callSeconds/60)).slice(-2);
+      var s = ("0" + (callSeconds%60)).slice(-2);
+      $("#callTimer").textContent = m + ":" + s;
+      if(callSeconds % 4 === 0) ringSound();
+    }, 1000);
+  }
+
+  $("#btnFakeCall").addEventListener("click", startCall);
+  $("#ctaStart").addEventListener("click", function(){
+    $("#phoneCol").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(startCall, 450);
+  });
+
+  $("#btnPay").addEventListener("click", function(){
+    var phone = $("#phone");
+    phone.classList.remove("shake"); void phone.offsetWidth; phone.classList.add("shake");
+    $("#warnToast").classList.add("show");
+    beep(196,.25,0,"square"); buzz(200);
+  });
+
+  /* checking flow */
+  var alertTimers = [];
+  $("#btnCheck").addEventListener("click", function(){
+    tapSound(); buzz(60);
+    showScreen(2);
+    var items = $$("#alertList .alert-item");
+    var btn = $("#btnBetaPhone");
+    btn.disabled = true; btn.style.opacity = ".45";
+    items.forEach(function(it){
+      it.classList.remove("live","done");
+      it.querySelector(".st").textContent = "alert gaya…";
+    });
+    alertTimers.forEach(clearTimeout); alertTimers = [];
+    var replies = {
+      priya: "“Maine call nahi kiya!”",
+      papa:  "“Main ghar pe hu ✓”",
+      beta:  "jawab aa raha hai… 👀"
+    };
+    items.forEach(function(it, i){
+      alertTimers.push(setTimeout(function(){
+        it.classList.add("live"); beep(740,.12,0,"sine"); buzz(40);
+      }, 350 + i*650));
+      alertTimers.push(setTimeout(function(){
+        it.classList.remove("live"); it.classList.add("done");
+        it.querySelector(".st").textContent = replies[it.getAttribute("data-alert")];
+        beep(988,.14,0,"triangle");
+        if(i === items.length - 1){
+          btn.disabled = false; btn.style.opacity = "1";
+          btn.textContent = "👨 Beta ka phone dekho →";
+        }
+      }, 950 + i*650));
+    });
+  });
+
+  $("#btnBetaPhone").addEventListener("click", function(){
+    $("#betaAlertText").textContent = scenarios[current].betaText;
+    tapSound();
+    showScreen(3);
+  });
+
+  function confetti(){
+    var box = $("#confetti"); box.innerHTML = "";
+    var colors = ["#00a651","#ffb703","#e63946","#2a9d8f","#4361ee","#ff70a6"];
+    for(var i=0;i<46;i++){
+      var p = document.createElement("i");
+      p.style.left = (Math.random()*100) + "%";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random()*0.7) + "s";
+      p.style.transform = "rotate(" + (Math.random()*360) + "deg)";
+      box.appendChild(p);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 3600);
+  }
+
+  $("#btnImOk").addEventListener("click", function(){
+    $("#savedAmt").textContent = scenarios[current].saved;
+    $("#resultHint").textContent = scenarios[current].result;
+    showScreen(4);
+    successSound(); buzz([80,50,80,50,160]);
+    confetti();
+    toast("🛡️ Maa tak green seal pahuch gaya!");
+  });
+
+  $("#btnAgain").addEventListener("click", function(){ tapSound(); showScreen(0); });
+  $("#btnShareCard").addEventListener("click", function(){
+    tapSound();
+    $("#shareSec").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* daily check */
+  var dailyDone = false, streak = 6;
+  $("#btnDaily").addEventListener("click", function(){
+    if(dailyDone){ toast("Aaj ka check ho gaya ✓ Kal phir milte hai ☀️"); return; }
+    dailyDone = true;
+    var items = $$("#dailyList .daily-item");
+    items.forEach(function(it, i){
+      setTimeout(function(){
+        it.classList.add("ok");
+        it.querySelector(".st").textContent = "theek hu ✓";
+        beep(660 + i*110, .15, 0, "triangle");
+        var m = $('.member[data-member="' + it.getAttribute("data-daily") + '"]');
+        if(m) m.classList.add("ok");
+        if(i === items.length - 1){
+          streak++;
+          $("#streakNum").textContent = streak;
+          $("#btnDaily").textContent = "🎉 Aaj sab theek hai!";
+          successSound(); buzz([60,40,120]);
+          toast("❤️ Poori family theek hai. Streak " + streak + " din!");
+        }
+      }, 250 + i*420);
+    });
+  });
+
+  /* code word */
+  function setWord(word){
+    $$(".code-word").forEach(function(el){ el.textContent = word; });
+    $("#sealedWord").textContent = word;
+  }
+  $$("#wordRow button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $$("#wordRow button").forEach(function(b){ b.classList.remove("sel"); });
+      btn.classList.add("sel");
+      setWord(btn.getAttribute("data-word"));
+      tapSound(); buzz(50);
+      toast("🔑 Code word seal ho gaya: " + btn.getAttribute("data-word"));
+    });
+  });
+  $("#btnCustomWord").addEventListener("click", function(){
+    var v = $("#customWord").value.trim();
+    if(!v){ toast("Pehle apna word likho ✍️"); $("#customWord").focus(); return; }
+    $$("#wordRow button").forEach(function(b){ b.classList.remove("sel"); });
+    setWord(v + " 🔑");
+    successSound();
+    toast("🔑 “" + v + "” seal ho gaya. Sirf family ko batao 🤫");
+  });
+  $("#customWord").addEventListener("keydown", function(e){
+    if(e.key === "Enter") $("#btnCustomWord").click();
+  });
+  $("#ctaCode").addEventListener("click", function(){
+    $("#codeCard").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* share: copy + download card */
+  var shareText = "🛡️ Meri family AsliSeal se surakshit hai!\nFake call aaye toh pehle ek sawal — “Asli hai kya?”\nAwaaz copy ho sakti hai, family ki mohar nahi. ❤️";
+  $("#btnCopy").addEventListener("click", function(){
+    function done(){ toast("📋 Message copy ho gaya — family group me chipka do!"); successSound(); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = shareText; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("Copy nahi hua — card download kar lo ⬇️"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("#btnDownload").addEventListener("click", function(){
+    var c = document.createElement("canvas");
+    c.width = 1080; c.height = 1080;
+    var x = c.getContext("2d");
+    var grad = x.createLinearGradient(0,0,1080,1080);
+    grad.addColorStop(0,"#0b1f3a"); grad.addColorStop(.6,"#123a6e"); grad.addColorStop(1,"#007a3d");
+    x.fillStyle = grad; x.fillRect(0,0,1080,1080);
+    x.strokeStyle = "rgba(255,255,255,.5)"; x.lineWidth = 5; x.setLineDash([18,14]);
+    x.strokeRect(44,44,992,992); x.setLineDash([]);
+    /* seal */
+    x.beginPath(); x.arc(540,300,150,0,Math.PI*2);
+    x.fillStyle = "#00a651"; x.fill();
+    x.lineWidth = 10; x.strokeStyle = "rgba(255,255,255,.9)"; x.setLineDash([22,16]); x.stroke(); x.setLineDash([]);
+    x.fillStyle = "#fff"; x.textAlign = "center";
+    x.font = "800 170px 'Baloo 2', sans-serif";
+    x.fillText("✓", 540, 365);
+    x.font = "800 86px 'Baloo 2', sans-serif";
+    x.fillText("Meri family", 540, 580);
+    x.fillText("AsliSeal se", 540, 685);
+    x.fillStyle = "#7bf0ae";
+    x.fillText("surakshit hai", 540, 790);
+    x.fillStyle = "#cfe4ff"; x.font = "700 44px 'Mukta', sans-serif";
+    x.fillText("Fake call aaye toh pehle — “Asli hai kya?”", 540, 880);
+    x.font = "64px sans-serif";
+    x.fillText("👵  👨  👧  👴", 540, 975);
+    var a = document.createElement("a");
+    a.download = "asliseal-family-card.png";
+    a.href = c.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    successSound();
+    toast("⬇️ Card download ho gaya — WhatsApp pe bhejo!");
+  });
+})();
+</script>
+</body>
+</html>
